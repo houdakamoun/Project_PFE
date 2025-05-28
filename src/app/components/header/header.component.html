@@ -1,0 +1,71 @@
+<header class="bg-primary text-white py-3">
+  <div class="container d-flex justify-content-between align-items-center">
+    <div class="site-logo">
+      <a class="navbar-brand" href="index.html"> </a>
+    </div>
+    <nav class="d-flex align-items-center justify-content-between w-100">
+      <div class="d-flex align-items-center">
+        <img
+          src="assets/img/my1.png"
+          alt="Logo"
+          style="height: 120px; margin-right: 150px"
+        />
+      </div>
+      <ul class="nav d-flex align-items-center mb-0">
+        <li *ngIf="!islogged()">
+          <a routerLink="/" class="nav-link text-white">Home</a>
+        </li>
+        <!-- Admin Dropdown (Only visible to Admin users) -->
+
+        <li *ngIf="islogged() && connectedUser.role === 'Admin'">
+          <a routerLink="/admin-dashboard" class="nav-link text-white">Admin</a>
+        </li>
+        <li *ngIf="islogged() && connectedUser.role === 'Admin'">
+          <a routerLink="/signup-admin" class="nav-link text-white">signup</a>
+        </li>
+        <li *ngIf="islogged() && connectedUser.role === 'Teacher'">
+          <a routerLink="/teacher-dashboard" class="nav-link text-white"
+            >Teachar</a
+          >
+        </li>
+        <li
+          *ngIf="
+            islogged() &&
+            (connectedUser.role === 'Teacher' ||
+              connectedUser.role === 'Student' ||
+              connectedUser.role === 'Parent' ||
+              connectedUser.role === 'Admin')
+          "
+        >
+          <a
+            routerLink="/student-dashboard/:classId/:studentId'"
+            class="nav-link text-white"
+            >Notes</a
+          >
+        </li>
+        <li *ngIf="islogged() && connectedUser.role === 'Student'">
+          <a routerLink="/cours" class="nav-link text-white">Cours</a>
+        </li>
+
+        <li *ngIf="islogged() && connectedUser.role === 'Student'">
+          <a routerLink="/classe" class="nav-link text-white">Classe</a>
+        </li>
+        <li *ngIf="!islogged()">
+          <a routerLink="/signup" class="nav-link text-white">Signup</a>
+        </li>
+        <li *ngIf="!islogged()">
+          <a routerLink="/login" class="nav-link text-white">Login</a>
+        </li>
+
+        <li *ngIf="islogged()">
+          <a (click)="logOut()" class="nav-link text-white">LogOut</a>
+        </li>
+        <li *ngIf="islogged()">
+          <a class="nav-link text-white">{{
+            connectedUser.firstName + " " + connectedUser.lastName
+          }}</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>

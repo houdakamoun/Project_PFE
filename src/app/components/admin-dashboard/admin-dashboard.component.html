@@ -1,0 +1,162 @@
+<div class="app-container">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="logo">
+      <i class="icon-dashboard"></i>
+      <span>Admin</span>
+    </div>
+
+    <nav class="modern-nav">
+      <div class="nav-header">
+        <h3 class="nav-title">Admin Dashboard</h3>
+
+        <i class="icon-menu"></i>
+      </div>
+
+      <ul class="nav-list">
+        <li class="nav-item">
+          <a href="#" class="nav-link active">
+            <i class="icon-home"></i>
+            <span>Dashboard</span>
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a routerLink="/users" class="nav-link">
+            <i class="fa fa-users" aria-hidden="true"></i>
+            <span>Users</span>
+            <span class="nav-badge">View All</span>
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a routerLink="/add-cours" class="nav-link">
+            <i class="fa fa-book" aria-hidden="true"></i>
+            <span>Add cours</span>
+            <span class="nav-badge">Add cours</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a routerLink="/cours" class="nav-link">
+            <i class="fa fa-book" aria-hidden="true"></i>
+            <span>Cours</span>
+            <span class="nav-badge">View All</span>
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a routerLink="/classe" class="nav-link">
+            <i class="fa fa-university" aria-hidden="true"></i>
+            <span>Classes</span>
+            <span class="nav-badge">View All</span>
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a routerLink="/add-classe" class="nav-link">
+            <i class="fa fa-university" aria-hidden="true"></i>
+            <span>Add-classe</span>
+            <span class="nav-badge">Add-classe</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a routerLink="/assigned" class="nav-link">
+            <i class="fa fa-university" aria-hidden="true"></i>
+            <span>Asigned </span>
+            <span class="nav-badge">Assigned </span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Banner -->
+    <!-- <app-banner [title]="'Admin'"></app-banner> -->
+
+    <!-- Stats Cards -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">
+          <i class="icon-revenue"></i>
+        </div>
+
+        <div class="card-body text-center text-black">
+          <i class="fa fa-users" aria-hidden="true"></i>
+          <h5 class="card-title">Total users</h5>
+          <h6 class="card-subtitle mb-2 text-muted"></h6>
+          <p class="card-text">
+            <strong>{{ users.length }}</strong> users are currently listed.
+          </p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">
+          <i class="icon-revenue"></i>
+        </div>
+
+        <div class="card-body text-center text-black">
+          <i class="fa fa-book" aria-hidden="true"></i>
+          <h5 class="card-title">Total cours</h5>
+          <h6 class="card-subtitle mb-2 text-muted"></h6>
+          <p class="card-text">
+            <strong>{{ cours.length }}</strong> cours are currently listed.
+          </p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">
+          <i class="icon-revenue"></i>
+        </div>
+
+        <div class="card-body text-center text-black">
+          <i class="fa fa-university" aria-hidden="true"></i>
+          <h5 class="card-title">Total classes</h5>
+          <h6 class="card-subtitle mb-2 text-muted"></h6>
+          <p class="card-text">
+            <strong>{{ classes.length }}</strong> classes are currently listed.
+          </p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">
+          <i class="icon-revenue"></i>
+        </div>
+
+        <div class="card-body text-center text-black">
+          <i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i>
+          <h5 class="card-title">Total teachers</h5>
+          <h6 class="card-subtitle mb-2 text-muted"></h6>
+          <p class="card-text">
+            <strong>{{ teachers.length }}</strong> teachers are currently
+            listed.
+          </p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">
+          <i class="icon-revenue"></i>
+        </div>
+
+        <div class="card-body text-center text-black">
+          <i class="fa fa-user" aria-hidden="true"></i>
+          <h5 class="card-title">Total students</h5>
+          <h6 class="card-subtitle mb-2 text-muted"></h6>
+          <p class="card-text">
+            <strong>{{ students.length }}</strong> students are currently
+            listed.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Orders Table -->
+
+    <!-- Course Assignment Section -->
+  </main>
+</div>

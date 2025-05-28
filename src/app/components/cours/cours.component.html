@@ -1,0 +1,80 @@
+<app-banner [title]="'Courses Dashboard'"></app-banner>
+
+<div class="container-fluid pt-4 px-4">
+  <div class="row g-4">
+    <!-- Course Card -->
+    <div class="col-sm-12 col-xl-4">
+      <div class="card shadow-sm border-light rounded">
+        <div class="card-body">
+          <h5 class="card-title">Total Courses</h5>
+          <h6 class="card-subtitle mb-2 text-muted">
+            Overview of your courses
+          </h6>
+          <p class="card-text">
+            <strong>{{ cours.length }}</strong> cours are currently listed.
+          </p>
+          <a
+            *ngIf="userRole === 'Teacher' || userRole === 'Admin'"
+            routerLink="/add-cours"
+            class="btn btn-primary"
+            >Add Cours</a
+          >
+        </div>
+      </div>
+    </div>
+    <!-- Course Table -->
+    <div class="col-sm-12 col-xl-8">
+      <div class="card shadow-sm border-light rounded">
+        <div class="card-header">
+          <h4>cours List</h4>
+        </div>
+        <div class="card-body">
+          <table class="table table-bordered table-hover">
+            <thead class="table-light">
+              <tr>
+                <th scope="col">Title</th>
+                <th scope="col">Description</th>
+                <th scope="col">Price</th>
+                <th scope="col">Duration</th>
+                <th scope="col">Teacher</th>
+                <th
+                  *ngIf="userRole === 'Teacher' || userRole === 'Admin'"
+                  scope="col"
+                >
+                  Actions
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let c of cours">
+                <!-- <th scope="row">{{ i + 1 }}</th> -->
+                <td>{{ c.title }}</td>
+                <td>{{ c.description }}</td>
+                <td>{{ c.price | currency }}</td>
+                <td>{{ c.duration }}</td>
+                <td>{{ c.teacherId?.firstName }}</td>
+                <td>
+                  <button
+                    *ngIf="userRole === 'Teacher' || userRole === 'Admin'"
+                    (click)="navigateTo(c._id)"
+                    type="button"
+                    class="btn btn-info"
+                  >
+                    Edit
+                  </button>
+                  <button
+                    *ngIf="userRole === 'Teacher' || userRole === 'Admin'"
+                    class="btn btn-danger btn-sm"
+                    (click)="deleteCourse(c._id)"
+                  >
+                    Delete
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

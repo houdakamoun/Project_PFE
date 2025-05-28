@@ -1,0 +1,74 @@
+<div class="class-container">
+  <div *ngFor="let classe of classes" class="class-card">
+    <h2 class="class-title">{{ classe.name }}</h2>
+    <p class="class-subject">Subject: {{ classe.subject }}</p>
+
+    <!-- Teacher Display -->
+    <h3 class="section-header">Teacher:</h3>
+    <div class="teacher-info" *ngIf="classe.teacherId">
+      <p class="teacher-name">
+        {{ classe.teacherId.firstName }} {{ classe.teacherId.lastName }}
+      </p>
+    </div>
+    <p class="empty-message" *ngIf="!classe.teacherId">No teacher assigned</p>
+
+    <!-- Students Display -->
+    <h3 class="section-header">Students:</h3>
+    <ul
+      class="students-list"
+      *ngIf="classe.studentIds && classe.studentIds.length > 0"
+    >
+      <li class="student-item" *ngFor="let student of classe.studentIds">
+        {{ student.firstName }} {{ student.lastName }}
+        <!-- Note actions with role-based controls -->
+        <button
+          *ngIf="userRole === 'Teacher'"
+          type="button"
+          class="btn btn-primary"
+          (click)="navigateToAddNotes(classe._id, student._id)"
+        >
+          Add Note
+        </button>
+        <button
+          *ngIf="
+            userRole === 'Teacher' ||
+            userRole === 'Student' ||
+            userRole === 'Parent'
+          "
+          type="button"
+          class="btn btn-secondary"
+          (click)="navigateToViewNotes(classe._id, student._id)"
+        >
+          View Notes
+        </button>
+      </li>
+    </ul>
+    <p
+      class="empty-message"
+      *ngIf="!classe.studentIds || classe.studentIds.length === 0"
+    >
+      No students enrolled
+    </p>
+
+    <h3 class="section-header">cours:</h3>
+    <ul class="cours-list" *ngIf="classe.courIds && classe.courIds.length > 0">
+      <li class="student-item" *ngFor="let student of classe.courIds">
+        {{ student.title }}
+      </li>
+    </ul>
+    <p
+      class="empty-message"
+      *ngIf="!classe.courIds || classe.courIds.length === 0"
+    >
+      No cours enrolled
+    </p>
+    <div class="action-buttons">
+      <button (click)="navigateTo(classe._id)" class="btn-icon">
+        <i class="icon-edit">✏️</i>
+      </button>
+      <button (click)="deleteclasse(classe._id)" class="btn-icon">
+        <i class="icon-delete">🗑️</i>
+      </button>
+    </div>
+  </div>
+</div>

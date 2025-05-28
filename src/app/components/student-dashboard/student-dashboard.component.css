@@ -1,0 +1,93 @@
+/* Reset & base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #ffffff; /* white */
+  color: #333333; /* dark grey */
+  padding: 40px;
+}
+
+/* Dashboard container */
+.dashboard-container {
+  max-width: 800px;
+  margin: 0 auto;
+  background-color: #f2f2f2; /* light grey */
+  padding: 30px;
+  border-radius: 10px;
+  border: 1px solid #d9d9d9; /* medium grey border */
+}
+
+/* Title */
+.title {
+  text-align: center;
+  color: #4d4d4d; /* medium-dark grey */
+  margin-bottom: 30px;
+}
+
+/* Input section */
+.input-section {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 30px;
+  justify-content: center;
+}
+
+.input-section input {
+  padding: 10px;
+  border: 1px solid #bfbfbf;
+  border-radius: 5px;
+  background-color: #ffffff;
+  color: #333333;
+}
+
+.input-section button {
+  padding: 10px 20px;
+  background-color: #bfbfbf; /* medium grey */
+  color: #ffffff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.input-section button:hover {
+  background-color: #999999; /* darker grey on hover */
+}
+
+/* Notes section */
+.notes-section h2 {
+  color: #4d4d4d;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.notes-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #ffffff;
+  border: 1px solid #cccccc;
+}
+
+.notes-table th,
+.notes-table td {
+  padding: 12px;
+  border: 1px solid #d9d9d9;
+  text-align: left;
+  color: #333333;
+}
+
+.notes-table th {
+  background-color: #e6e6e6; /* soft grey */
+}
+
+/* No notes message */
+.no-notes p {
+  text-align: center;
+  color: #666666;
+  font-style: italic;
+  margin-top: 20px;
+}

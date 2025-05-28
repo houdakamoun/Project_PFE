@@ -1,0 +1,86 @@
+<app-banner [title]="'Add cours'"></app-banner>
+
+<div class="site-section">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6">
+        <form action="#" (ngSubmit)="addcours()">
+          <div class="form-group">
+            <input
+              type="text"
+              [(ngModel)]="cour.title"
+              class="form-control"
+              name="a"
+              placeholder="title"
+            />
+          </div>
+          <div class="form-group">
+            <input
+              type="text"
+              [(ngModel)]="cour.description"
+              class="form-control"
+              name="b"
+              placeholder=" description"
+            />
+          </div>
+          <div class="form-group">
+            <input
+              type="number"
+              [(ngModel)]="cour.price"
+              class="form-control"
+              name="c"
+              placeholder="price"
+            />
+          </div>
+          <div class="form-group">
+            <input
+              type="text"
+              [(ngModel)]="cour.duration"
+              class="form-control"
+              name="c"
+              placeholder="duration"
+            />
+          </div>
+          <div class="form-group">
+            <select
+              [(ngModel)]="cour.teacherId"
+              class="form-control"
+              name="d"
+              aria-label="Default select example"
+            >
+              <option
+                class="text-dark"
+                *ngFor="let t of teachers"
+                [value]="t._id"
+              >
+                {{ t.firstName }}
+              </option>
+            </select>
+          </div>
+          <!-- <div class="form-group">
+            <select
+              [(ngModel)]="cours.teamId"
+              class="form-select"
+              name="coursTeam"
+              aria-label="Default select example"
+            >
+              <option class="text-dark" *ngFor="let t of teams" [value]="t._id">
+                {{ t.teamName }}
+              </option>
+            </select>
+          </div> -->
+          <div class="form-group">
+            <input
+              type="submit"
+              class="btn btn-primary py-3 px-5"
+              value="Add cours"
+            />
+          </div>
+        </form>
+      </div>
+      <div class="col-lg-6">
+        <img src="assets/img/cours.png" alt="Image" class="img-fluid" />
+      </div>
+    </div>
+  </div>
+</div>

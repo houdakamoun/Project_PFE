@@ -1,0 +1,37 @@
+<div class="dashboard-container">
+  <h1 class="title">Student Notes Dashboard</h1>
+  <div class="input-section">
+    <input
+      type="tel"
+      placeholder="Enter phone number"
+      [(ngModel)]="phoneNumber"
+      pattern="[0-9]*"
+      maxlength="15"
+    />
+    <button (click)="fetchNotes()">Find Notes</button>
+  </div>
+  <div class="notes-section" *ngIf="notes.length > 0">
+    <h2>Notes for phone: {{ phoneNumber }}</h2>
+    <table class="notes-table">
+      <thead>
+        <tr>
+          <th>Note</th>
+          <th>Mention</th>
+          <th>cours</th>
+          <th>Teacher</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let note of notes">
+          <td>{{ note.note }}</td>
+          <td>{{ note.mention }}</td>
+          <td>{{ note.courseIds[0]?.title }}</td>
+          <td>{{ note.teacherId.firstName }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="no-notes" *ngIf="notes.length === 0 && searched">
+    <p>No notes found for phone number "{{ phoneNumber }}"</p>
+  </div>
+</div>

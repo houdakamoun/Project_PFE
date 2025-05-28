@@ -1,0 +1,102 @@
+<app-banner [title]="'Edit Class'"></app-banner>
+
+<div class="site-section">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-12">
+        <form (ngSubmit)="editclass()">
+          <!-- Class Name -->
+          <div class="form-group">
+            <input
+              type="text"
+              [(ngModel)]="classe.name"
+              class="form-control"
+              name="className"
+              id="className"
+              placeholder="Class Name"
+            />
+          </div>
+
+          <!-- Class Subject -->
+          <div class="form-group">
+            <input
+              type="text"
+              [(ngModel)]="classe.subject"
+              class="form-control"
+              name="classSubject"
+              id="classSubject"
+              placeholder="Subject"
+            />
+          </div>
+
+          <!-- Teacher Selection -->
+          <div class="form-group">
+            <select
+              [(ngModel)]="classe.teacherId"
+              class="form-select form-control"
+              name="teacherSelect"
+              id="teacherSelect"
+              aria-label="Select Teacher"
+            >
+              <option value="" disabled>Choose a teacher</option>
+              <option *ngFor="let teacher of teachers" [value]="teacher._id">
+                {{ teacher.firstName }} {{ teacher.lastName }}
+              </option>
+            </select>
+          </div>
+
+          <!-- Student Selection -->
+          <div class="form-group">
+            <label>Select Students:</label>
+            <div *ngIf="students.length === 0" class="text-muted">
+              Loading students...
+            </div>
+            <div *ngFor="let student of students" class="form-check">
+              <input
+                type="checkbox"
+                class="form-check-input"
+                [id]="'student_' + student._id"
+                [value]="student._id"
+                (change)="onStudentSelectionChange(student._id, $event)"
+                [checked]="classe.studentIds?.includes(student._id)"
+                name="student_{{ student._id }}"
+              />
+              <label class="form-check-label" [for]="'student_' + student._id">
+                {{ student.firstName }} {{ student.lastName }}
+              </label>
+            </div>
+          </div>
+
+          <!-- Course Selection -->
+          <div class="form-group">
+            <label>Select Courses:</label>
+            <div *ngIf="cours.length === 0" class="text-muted">
+              Loading courses...
+            </div>
+            <div *ngFor="let course of cours" class="form-check">
+              <input
+                type="checkbox"
+                class="form-check-input"
+                [id]="'course_' + course._id"
+                [value]="course._id"
+                (change)="onCoursSelectionChange(course._id, $event)"
+                [checked]="classe.courIds?.includes(course._id)"
+                name="course_{{ course._id }}"
+              />
+              <label class="form-check-label" [for]="'course_' + course._id">
+                {{ course.title }}
+              </label>
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="form-group">
+            <button type="submit" class="btn btn-primary py-3 px-5">
+              Update Class
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

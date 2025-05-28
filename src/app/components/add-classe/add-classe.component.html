@@ -1,0 +1,87 @@
+<app-banner [title]="'Add Classe'"></app-banner>
+
+<div class="site-section">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6">
+        <form action="#" (ngSubmit)="addclasse()">
+          <div class="form-group">
+            <input
+              type="text"
+              [(ngModel)]="classe.name"
+              class="form-control"
+              name="a"
+              placeholder="name"
+            />
+          </div>
+          <div class="form-group">
+            <input
+              type="text"
+              [(ngModel)]="classe.subject"
+              class="form-control"
+              name="b"
+              placeholder=" subject"
+            />
+          </div>
+
+          <div class="form-group">
+            <select
+              [(ngModel)]="classe.teacherId"
+              class="form-select"
+              name="playerTeam"
+              aria-label="Default select example"
+            >
+              <option
+                class="text-dark"
+                *ngFor="let t of teachers"
+                [value]="t._id"
+              >
+                {{ t.firstName }}
+              </option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Select Students:</label>
+            <div *ngFor="let s of students" class="form-check">
+              <input
+                type="checkbox"
+                class="form-check-input"
+                [value]="s._id"
+                (change)="onStudentSelectionChange(s._id, $event)"
+                name="student_{{ s._id }}"
+              />
+              <label class="form-check-label"
+                >{{ s.firstName }} {{ s.lastName }}</label
+              >
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Select cour:</label>
+            <div *ngFor="let c of cours" class="form-check">
+              <input
+                type="checkbox"
+                class="form-check-input"
+                [value]="c._id"
+                (change)="onCoursSelectionChange(c._id, $event)"
+                name="cour_{{ c._id }}"
+              />
+              <label class="form-check-label">{{ c.title }} </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <input
+              type="submit"
+              class="btn btn-primary py-3 px-5"
+              value="Add class"
+            />
+          </div>
+        </form>
+      </div>
+      <div class="col-lg-6">
+        <img src="assets/img/classes.png" alt="Image" class="img-fluid" />
+      </div>
+    </div>
+  </div>
+</div>

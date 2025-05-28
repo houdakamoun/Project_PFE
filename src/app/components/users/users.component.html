@@ -1,0 +1,71 @@
+<div class="container">
+  <div class="row">
+    <!-- Image Section -->
+    <div class="image-column">
+      <div class="image-wrapper">
+        <img
+          src="assets/img/users.png"
+          alt="Dashboard Banner"
+          class="side-image"
+        />
+      </div>
+    </div>
+
+    <!-- Table Section -->
+    <div class="table-column">
+      <div class="header">
+        <h2>All Users</h2>
+        <button class="btn-primary">View All</button>
+      </div>
+
+      <table class="user-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Speciality</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Address</th>
+            <th>Role</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let u of users">
+            <td>{{ u.firstName }} {{ u.lastName }}</td>
+            <td>{{ u.sepecialite }}</td>
+            <td>{{ u.email }}</td>
+            <td>{{ u.tel }}</td>
+            <td>{{ u.adresse }}</td>
+            <td>
+              <span [class]="u.role === 'admin' ? 'role-admin' : 'role-user'">
+                {{ u.role }}
+              </span>
+            </td>
+            <td>
+              <button
+                (click)="toggleStatus(u)"
+                [class]="
+                  u.status === 'active' ? 'status-active' : 'status-inactive'
+                "
+              >
+                {{ u.status === "active" ? "Active" : "Inactive" }}
+              </button>
+            </td>
+            <td>
+              <div class="action-buttons">
+                <button (click)="navigateTo(u._id)" class="btn-icon">
+                  <i class="icon-edit">✏️</i>
+                </button>
+                <button (click)="deleteUser(u._id)" class="btn-icon">
+                  <i class="icon-delete">🗑️</i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

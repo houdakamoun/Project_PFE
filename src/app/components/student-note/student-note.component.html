@@ -1,0 +1,153 @@
+<div class="container">
+  <header>
+    <h1>Student Notes System</h1>
+  </header>
+  <form #noteForm="ngForm" (ngSubmit)="addNote()">
+    <div class="card">
+      <h2>Select Information</h2>
+      <div class="grid">
+        <div class="form-group">
+          <label>Select Teacher:</label>
+          <select
+            [(ngModel)]="note.teacherId"
+            class="form-select"
+            name="teacherId"
+            required
+            (change)="onTeacherSelect()"
+          >
+            <option value="" disabled selected>Choose a teacher</option>
+            <option *ngFor="let t of teachers" [value]="t._id">
+              {{ t.firstName }} {{ t.lastName }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Select Student:</label>
+          <select
+            [(ngModel)]="note.studentIds"
+            class="form-select"
+            name="studentIds"
+            required
+            (change)="onStudentSelect()"
+          >
+            <option value="" disabled selected>Choose a student</option>
+            <option *ngFor="let s of students" [value]="s._id">
+              {{ s.firstName }} {{ s.lastName }}
+            </option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Select Course:</label>
+          <select
+            [(ngModel)]="note.courseIds"
+            class="form-select"
+            name="courseIds"
+            required
+            (change)="onCourseSelect()"
+          >
+            <option value="" disabled selected>Choose a course</option>
+            <option *ngFor="let c of cours" [value]="c._id">
+              {{ c.title }}
+            </option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Selection Summary Card -->
+    <div
+      class="card selection-summary"
+      *ngIf="selectedStudent || selectedTeacher || selectedCourse"
+    >
+      <h2>Selected Information</h2>
+      <div class="summary-grid">
+        <!-- Teacher Info -->
+        <div class="summary-item" *ngIf="selectedTeacher">
+          <h3>Teacher</h3>
+          <div class="info-box">
+            <p>
+              <strong>Name:</strong> {{ selectedTeacher.firstName }}
+              {{ selectedTeacher.lastName }}
+            </p>
+            <p><strong>Email:</strong> {{ selectedTeacher.email }}</p>
+          </div>
+        </div>
+
+        <!-- Student Info -->
+        <div class="summary-item" *ngIf="selectedStudent">
+          <h3>Student</h3>
+          <div class="info-box">
+            <p>
+              <strong>Name:</strong> {{ selectedStudent.firstName }}
+              {{ selectedStudent.lastName }}
+            </p>
+            <p><strong>Email:</strong> {{ selectedStudent.email }}</p>
+            <p><strong>Tel:</strong> {{ selectedStudent.tel }}</p>
+          </div>
+        </div>
+
+        <!-- Course Info -->
+        <div class="summary-item" *ngIf="selectedCourse">
+          <h3>Course</h3>
+          <div class="info-box">
+            <p><strong>Title:</strong> {{ selectedCourse.title }}</p>
+            <!-- <p><strong>Code:</strong> {{ selectedCourse.code }}</p> -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="card"
+      *ngIf="selectedStudent && selectedTeacher && selectedCourse"
+    >
+      <h2>Add Note</h2>
+
+      <div class="form-group">
+        <label for="note-type">Mention:</label>
+        <select
+          id="note-type"
+          [(ngModel)]="note.mention"
+          name="mention"
+          required
+        >
+          <option value="" disabled selected>Choose a mention</option>
+          <option value="faible">Faible (< 10)</option>
+          <option value="passable">Passable (10-11)</option>
+          <option value="assezBien">Assez Bien (12-13)</option>
+          <option value="bien">Bien (14-15)</option>
+          <option value="tresBien">Trés Bien (16-17)</option>
+          <option value="excellent">Excellent (18-20)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="note-value">Note:</label>
+        <input
+          type="number"
+          id="note-value"
+          [(ngModel)]="note.note"
+          name="note"
+          placeholder="Add note (0-20)"
+          min="0"
+          max="20"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="note-content">Commentaires:</label>
+        <textarea
+          id="note-content"
+          [(ngModel)]="note.commentaires"
+          name="commentaires"
+          placeholder="Enter your comments here..."
+          required
+        ></textarea>
+      </div>
+
+      <button type="submit" [disabled]="!noteForm.valid">Add Note</button>
+    </div>
+  </form>
+</div>

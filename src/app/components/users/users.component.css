@@ -1,0 +1,207 @@
+/* Global styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background-color: #f8f8f8;
+  color: #333;
+}
+
+/* Container styles */
+.container {
+  max-width: 1400px;
+  margin: 20px auto;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+/* Row layout */
+.row {
+  display: flex;
+  flex-direction: row;
+}
+
+/* Column styles */
+.image-column {
+  flex: 0 0 300px;
+  background-color: #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.table-column {
+  flex: 1;
+  padding: 20px;
+  min-width: 0; /* Ensures the table can shrink if needed */
+}
+
+/* Image styles */
+.image-wrapper {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+.side-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  max-width: 100%;
+  max-height: 100%;
+  /* padding-right: 10px; */ /* à supprimer */
+}
+
+/* Header styles */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.header h2 {
+  color: #444;
+  font-weight: 600;
+}
+
+/* Button styles */
+.btn-primary {
+  background-color: #666;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.2s;
+}
+
+.btn-primary:hover {
+  background-color: #555;
+}
+
+.btn-icon {
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  margin: 0 3px;
+}
+
+.btn-icon:hover {
+  background-color: #f0f0f0;
+  border-radius: 4px;
+}
+
+/* Table styles */
+.user-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.user-table th,
+.user-table td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.user-table th {
+  background-color: #f0f0f0;
+  color: #555;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.user-table tbody tr:hover {
+  background-color: #f8f8f8;
+}
+
+/* Role styles */
+.role-admin,
+.role-user {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.role-admin {
+  background-color: #e0e0e0;
+  color: #444;
+}
+
+.role-user {
+  background-color: #f0f0f0;
+  color: #666;
+}
+
+/* Status buttons */
+.status-active,
+.status-inactive {
+  padding: 5px 10px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.status-active {
+  background-color: #e0e0e0;
+  color: #444;
+}
+
+.status-inactive {
+  background-color: #f8f8f8;
+  color: #888;
+  border: 1px solid #ddd;
+}
+
+/* Action buttons container */
+.action-buttons {
+  display: flex;
+  justify-content: center;
+}
+
+/* Responsive styles */
+@media (max-width: 992px) {
+  .row {
+    flex-direction: column;
+  }
+
+  .image-column {
+    flex: none;
+    height: 200px;
+    width: 100%;
+  }
+
+  .side-image {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    margin: 10px;
+  }
+
+  .table-column {
+    padding: 15px;
+  }
+
+  .user-table {
+    display: block;
+    overflow-x: auto;
+  }
+}

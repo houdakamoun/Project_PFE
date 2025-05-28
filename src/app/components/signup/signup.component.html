@@ -1,0 +1,269 @@
+<app-banner [title]="'Signup'"></app-banner>
+
+<div class="row mb-5 justify-content-center">
+  <div class="col-lg-5 mx-auto order-1" data-aos="fade-up" data-aos-delay="200">
+    <form [formGroup]="signupForm">
+      <div class="row">
+        <div class="form-group col-12 mb-3">
+          <select
+            formControlName="role"
+            class="form-control"
+            (change)="updateForm()"
+          >
+            <option value="">-- Select a Role --</option>
+            <option value="Teacher">Teacher</option>
+            <option value="Student">Student</option>
+            <option value="Parent">Parent</option>
+          </select>
+        </div>
+
+        <div class="form-group col-12 mb-3">
+          <input
+            type="text"
+            formControlName="firstName"
+            class="form-control"
+            placeholder="First Name"
+          />
+          <div
+            class="text-danger"
+            *ngIf="
+              signupForm.controls['firstName'].invalid &&
+              (signupForm.controls['firstName'].dirty ||
+                signupForm.controls['firstName'].touched)
+            "
+          >
+            <div *ngIf="signupForm.controls['firstName'].errors?.['required']">
+              firstName required
+            </div>
+            <div *ngIf="signupForm.controls['firstName'].errors?.['minLength']">
+              Invalid firstName
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group col-12 mb-3">
+          <input
+            type="text"
+            formControlName="lastName"
+            class="form-control"
+            placeholder="Last Name"
+          />
+          <div
+            class="text-danger"
+            *ngIf="
+              signupForm.controls['lastName'].invalid &&
+              (signupForm.controls['lastName'].dirty ||
+                signupForm.controls['lastName'].touched)
+            "
+          >
+            <div *ngIf="signupForm.controls['lastName'].errors?.['required']">
+              Last name is required
+            </div>
+            <div *ngIf="signupForm.controls['lastName'].errors?.['maxlength']">
+              Last name must be at most 5 characters long
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group col-12 mb-3">
+          <input
+            type="tel"
+            formControlName="tel"
+            class="form-control"
+            placeholder="Tel"
+          />
+          <div
+            class="text-danger"
+            *ngIf="
+              signupForm.controls['tel'].invalid &&
+              (signupForm.controls['tel'].dirty ||
+                signupForm.controls['tel'].touched)
+            "
+          >
+            <div *ngIf="signupForm.controls['tel'].errors?.['required']">
+              Telephone number is required
+            </div>
+            <div *ngIf="signupForm.controls['tel'].errors?.['maxLength']">
+              Invalid telephone number format
+            </div>
+          </div>
+        </div>
+        <div class="form-group col-12 mb-3">
+          <input
+            type="email"
+            formControlName="email"
+            class="form-control"
+            placeholder="Email"
+          />
+          <div
+            class="text-danger"
+            *ngIf="
+              signupForm.controls['email'].invalid &&
+              (signupForm.controls['email'].dirty ||
+                signupForm.controls['email'].touched)
+            "
+          >
+            <div *ngIf="signupForm.controls['email'].errors?.['required']">
+              Email is required
+            </div>
+            <div *ngIf="signupForm.controls['email'].errors?.['email']">
+              Invalid email format
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group col-12 mb-3">
+          <input
+            type="text"
+            formControlName="adresse"
+            class="form-control"
+            placeholder="Address"
+          />
+          <div
+            class="text-danger"
+            *ngIf="
+              signupForm.controls['adresse'].invalid &&
+              (signupForm.controls['adresse'].dirty ||
+                signupForm.controls['adresse'].touched)
+            "
+          >
+            <div *ngIf="signupForm.controls['adresse'].errors?.['required']">
+              Address is required
+            </div>
+            <div *ngIf="signupForm.controls['adresse'].errors?.['pattern']">
+              Invalid address format
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group col-12 mb-3">
+          <input
+            type="password"
+            formControlName="password"
+            class="form-control"
+            placeholder="Password"
+          />
+          <div
+            class="text-danger"
+            *ngIf="
+              signupForm.controls['password'].invalid &&
+              (signupForm.controls['password'].dirty ||
+                signupForm.controls['password'].touched)
+            "
+          >
+            <div *ngIf="signupForm.controls['password'].errors?.['required']">
+              Password is required
+            </div>
+            <div *ngIf="signupForm.controls['password'].errors?.['pattern']">
+              Password must be at least 8 characters long, with one uppercase
+              letter, one number, and one special character
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group col-12 mb-3">
+          <input
+            type="password"
+            formControlName="cpassword"
+            class="form-control"
+            placeholder="Confirm Password"
+          />
+          <div
+            class="text-danger"
+            *ngIf="signupForm.controls['cpassword'].errors?.['mustMatch']"
+          >
+            Passwords do not match
+          </div>
+        </div>
+
+        <!-- Role-Specific Fields -->
+        <div class="form-group col-12 mb-3" *ngIf="selectedRole === 'Teacher'">
+          <input
+            type="text"
+            formControlName="sepecialite"
+            class="form-control"
+            placeholder="sepecialite"
+          />
+          <div
+            class="text-danger"
+            *ngIf="
+              signupForm.controls['sepecialite'].invalid &&
+              (signupForm.controls['sepecialite'].dirty ||
+                signupForm.controls['sepecialite'].touched)
+            "
+          >
+            <div
+              *ngIf="signupForm.controls['sepecialite'].errors?.['required']"
+            >
+              sepecialite required
+            </div>
+            <div
+              *ngIf="signupForm.controls['sepecialite'].errors?.['minLength']"
+            >
+              Invalid sepecialite
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group col-12 mb-3" *ngIf="selectedRole === 'Teacher'">
+          <button
+            type="button"
+            (click)="filePicker.click()"
+            class="btn btn-info"
+          >
+            Select cv
+          </button>
+          <div class="form-group">
+            <input
+              style="visibility: hidden"
+              type="file"
+              class="form-control"
+              #filePicker
+              (change)="onfileSelected($event)"
+            />
+          </div>
+          <img [src]="filePreview" *ngIf="filePreview" />
+        </div>
+
+        <div class="form-group col-12 mb-3" *ngIf="selectedRole === 'Parent'">
+          <input
+            type="text"
+            formControlName="tlfnstudent"
+            class="form-control"
+            placeholder="Tlfn Student"
+          />
+        </div>
+
+        <!-- Image Upload -->
+        <div class="form-group col-12 mb-3" *ngIf="selectedRole === 'Student'">
+          <button
+            type="button"
+            (click)="filePicker.click()"
+            class="btn btn-info"
+          >
+            Select Image
+          </button>
+          <div class="form-group">
+            <input
+              style="visibility: hidden"
+              type="file"
+              class="form-control"
+              #filePicker
+              (change)="onfileSelected($event)"
+            />
+          </div>
+          <img [src]="filePreview" *ngIf="filePreview" />
+        </div>
+        <!-- Submit -->
+        <div class="form-group col-12 mb-3">
+          <input
+            type="button"
+            class="btn btn-primary py-3 px-5"
+            value="Signup"
+            (click)="signup()"
+          />
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
